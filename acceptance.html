@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#02040f" />
+    <meta name="robots" content="noindex" />
+    <title>手势验收 · 极光粒子圣诞树</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l7 14 12-4-7 16 10 14H10l10-14-7-16 12 4z' fill='%238fd3ff'/%3E%3Crect x='28' y='44' width='8' height='14' rx='2' fill='%23ffd27a'/%3E%3C/svg%3E"
+    />
+    <!-- 首屏样式直接写在页面里：应用脚本加载之前（或加载不了时，例如直接双击本文件）页面也是深色的，并给出说明 -->
+    <style>
+      html {
+        background: #02040f;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 10px;
+        padding: 24px;
+        box-sizing: border-box;
+        background: #02040f;
+        color: #d7e6ff;
+        font:
+          16px/1.8 'Microsoft YaHei UI',
+          'PingFang SC',
+          'Noto Sans SC',
+          system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      #boot h1 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      #boot p {
+        margin: 0;
+        max-width: 34em;
+        color: rgba(215, 230, 255, 0.8);
+      }
+      #boot code {
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: rgba(143, 211, 255, 0.12);
+        color: #bfe6ff;
+        font: 14px/1.6 Consolas, 'Courier New', monospace;
+      }
+      #boot a {
+        color: #8fd3ff;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="acc">
+      <header class="acc-head">
+        <div>
+          <h1>手势验收</h1>
+          <p class="acc-sub">
+            用真实摄像头逐项重复测试，自动记录每一次尝试的成功、超时与识别延迟。 画面只在本地浏览器内识别，不会上传到任何服务器。
+          </p>
+        </div>
+        <div class="acc-chips">
+          <span class="chip" id="chip-camera" data-testid="acc-camera">摄像头未开启</span>
+          <span class="chip" id="chip-tracker" data-testid="acc-tracker">识别器：关闭</span>
+          <span class="chip" id="chip-infer" data-testid="acc-infer">—</span>
+          <span class="chip" id="chip-guard" data-testid="acc-guard">已拦截外部请求：0</span>
+        </div>
+      </header>
+
+      <section class="acc-stage">
+        <div class="preview" id="preview">
+          <video id="camera" playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="preview-empty" id="preview-empty">摄像头未开启</div>
+        </div>
+        <div class="prompt" id="prompt-box">
+          <div class="prompt-step" id="prompt-step">准备</div>
+          <div class="prompt-text" id="prompt-text">先点「启动摄像头」，等识别器就绪后再点「开始验收」。</div>
+          <div class="prompt-bar"><i id="prompt-bar"></i></div>
+          <div class="prompt-guide" id="prompt-guide">开启摄像头后可以先自由练习：这里会实时显示识别到的手势。</div>
+          <div class="prompt-live" id="prompt-live" data-testid="acc-live">识别：—</div>
+        </div>
+      </section>
+
+      <section class="acc-panel">
+        <div class="acc-actions">
+          <button id="btn-start-camera" data-testid="acc-start-camera">启动摄像头</button>
+          <button id="btn-stop-camera" data-testid="acc-stop-camera" disabled>关闭摄像头</button>
+          <label class="acc-field">
+            每项次数
+            <select id="repetitions" data-testid="acc-repetitions">
+              <option value="20" selected>20（验收标准）</option>
+              <option value="10">10</option>
+              <option value="5">5（试跑）</option>
+            </select>
+          </label>
+          <button id="btn-run" class="primary" data-testid="acc-run" disabled>开始验收</button>
+          <button id="btn-skip" data-testid="acc-skip" disabled>跳过这一项</button>
+          <button id="btn-abort" data-testid="acc-abort" disabled>终止</button>
+        </div>
+        <ol class="acc-list" id="gesture-list"></ol>
+      </section>
+
+      <section class="acc-report" id="report" hidden>
+        <div class="verdict" id="verdict" data-testid="acc-verdict"></div>
+        <table id="report-table"></table>
+        <div class="acc-actions">
+          <button id="btn-copy" data-testid="acc-copy">复制报告 JSON</button>
+          <button id="btn-download" data-testid="acc-download">下载报告 JSON</button>
+          <button id="btn-recording" data-testid="acc-recording">下载关键点录制（供回放测试）</button>
+        </div>
+        <p class="acc-note">
+          报告里的每一行都来自真实的识别结果，不做任何修正。录制文件只包含 21 个关键点的坐标，不含任何图像。
+        </p>
+      </section>
+    </main>
+    <div id="boot" role="status">
+      <h1>正在加载手势验收页…</h1>
+    </div>
+    <script>
+      // 直接双击打开（file://）时，下面那个模块脚本根本加载不了。用一段不依赖任何文件的内联脚本当场给出说明；
+      // 生产构建的内容安全策略会按这段脚本的内容哈希放行它（见 vite.config.ts）。
+      (function () {
+        window.__bootScript = 'ran';
+        var boot = document.getElementById('boot');
+        if (!boot || location.protocol !== 'file:') return;
+        boot.removeAttribute('role');
+        boot.innerHTML =
+          '<h1 role="alert">不能直接双击 acceptance.html 打开</h1>' +
+          '<p>这一页需要通过本地服务器打开：浏览器不允许网页从本地文件（file://）加载它，摄像头也只在本地服务器下可用。</p>' +
+          '<p>请在项目文件夹里双击 <code>start.bat</code> 启动本地服务，再用浏览器访问 <a href="http://127.0.0.1:5173/acceptance.html">http://127.0.0.1:5173/acceptance.html</a>。</p>';
+      })();
+    </script>
+    <script type="module" src="/src/acceptance.ts"></script>
+  </body>
+</html>

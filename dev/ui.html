@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ui · 界面预览</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      /* 用 CSS 模拟「极光深空」背景，代替三维场景 */
+      html,
+      body {
+        background:
+          radial-gradient(ellipse 80% 50% at 50% 108%, rgba(143, 211, 255, 0.1), transparent 70%),
+          radial-gradient(ellipse 60% 38% at 38% 30%, rgba(61, 255, 176, 0.16), transparent 70%),
+          radial-gradient(ellipse 50% 30% at 66% 22%, rgba(154, 107, 255, 0.14), transparent 70%),
+          linear-gradient(#02040f, #071a3a 78%, #0a1d42);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+        animation: drift 14s ease-in-out infinite alternate;
+      }
+      @keyframes drift {
+        to {
+          background-position: 0 0, 6% -4%, -5% 5%, 0 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ui-root"></div>
+    <script type="module" src="./ui.ts"></script>
+  </body>
+</html>

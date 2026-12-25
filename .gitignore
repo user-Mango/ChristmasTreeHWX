@@ -1,0 +1,24 @@
+node_modules/
+dist/
+node_modules/.vite-*/
+.vite/
+*.local
+.DS_Store
+Thumbs.db
+test-results/
+playwright-report/
+shots/tmp/
+
+# 本地工具与 AI 协作产生的私有文件，不进仓库
+.workbuddy-ai/
+.workbuddy/
+.idea/
+.vscode/
+*.log
+
+# 演示录像体积大（约 30 MB），不进仓库；需要时用 `npm run demo:record` 重新生成
+docs/recordings/
+
+# user-photos/ 是项目自带的示例照片素材，正常进仓库。
+# 如果之后放入了私人照片不想公开，把对应文件名加到这里即可，例如：
+# user-photos/private-*.jpg

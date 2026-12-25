@@ -1,0 +1,15 @@
+{
+  "what": "Idle frame rate per quality tier: camera off, tree complete, no hands, no video recording",
+  "how": "node scripts/probe.mjs with an in-page requestAnimationFrame sampler (8 s per sample); headless Chrome, hardware GPU, viewport 1920x1080, devicePixelRatio 1; refresh rate 165 Hz (frame times quantised to 6.1 ms)",
+  "date": "2026-12-07",
+  "note": "framesOver22Ms = frame intervals longer than 22.2 ms (i.e. below 45 fps at that instant)",
+  "samples": [
+    { "tier": "high", "frames": 916, "fps": 114.38, "medianMs": 6.1, "p95Ms": 18.1, "p99Ms": 24.3, "maxMs": 24.4, "framesOver22Ms": 19 },
+    { "tier": "medium", "frames": 1077, "fps": 134.5, "medianMs": 6.1, "p95Ms": 12.2, "p99Ms": 12.2, "maxMs": 18.0, "framesOver22Ms": 0 },
+    { "tier": "low", "frames": 1134, "fps": 141.62, "medianMs": 6.1, "p95Ms": 12.2, "p99Ms": 12.2, "maxMs": 18.2, "framesOver22Ms": 0 },
+    { "tier": "low", "frames": 1111, "fps": 138.75, "medianMs": 6.1, "p95Ms": 12.2, "p99Ms": 18.0, "maxMs": 24.3, "framesOver22Ms": 3 },
+    { "tier": "high", "frames": 1003, "fps": 125.25, "medianMs": 6.1, "p95Ms": 12.2, "p99Ms": 12.3, "maxMs": 42.5, "framesOver22Ms": 1 },
+    { "tier": "medium", "frames": 836, "fps": 104.3, "medianMs": 6.1, "p95Ms": 18.1, "p99Ms": 30.4, "maxMs": 78.9, "framesOver22Ms": 18 },
+    { "tier": "high", "frames": 1018, "fps": 127.22, "medianMs": 6.1, "p95Ms": 12.2, "p99Ms": 12.3, "maxMs": 18.1, "framesOver22Ms": 0 }
+  ]
+}

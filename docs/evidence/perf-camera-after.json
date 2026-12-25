@@ -1,0 +1,87 @@
+{
+  "base": "http://127.0.0.1:4173",
+  "tier": "high",
+  "cameraFps": 30,
+  "hand": "fist",
+  "seconds": 8,
+  "render": {
+    "fps": 146.1,
+    "medianMs": 6.1,
+    "p95Ms": 12.1,
+    "p99Ms": 18.2,
+    "maxMs": 296.9,
+    "over1_5xMedianPct": 6.9,
+    "over2xMedianPct": 3.4,
+    "over25MsPct": 0.2,
+    "sceneFps": 32,
+    "vsyncMs": 6.21
+  },
+  "inference": {
+    "perSecond": 17.1,
+    "medianMs": 33.3,
+    "p95Ms": 64.6,
+    "maxMs": 382.4,
+    "delegate": "GPU",
+    "stride": 1,
+    "threaded": true,
+    "warmupMs": 2689,
+    "breakdown": {
+      "bitmapMs": {
+        "median": 0.5,
+        "p95": 0.8
+      },
+      "engineMs": {
+        "median": 30.2,
+        "p95": 54.3
+      },
+      "totalMs": {
+        "median": 31.1,
+        "p95": 54.8
+      },
+      "otherMs": {
+        "median": 0.3,
+        "p95": 0.7
+      }
+    }
+  },
+  "control": {
+    "navActivePct": 95.7,
+    "motionCoveragePct": 99.5,
+    "updateHz": 31.7,
+    "replayDelayMs": null,
+    "cadence": null,
+    "stepDeg": {
+      "mean": 1.2021,
+      "p95": 2.3183,
+      "max": 3.3842,
+      "cv": 0.6
+    },
+    "lagMs": 181,
+    "fitAmplitudeDeg": 23.16,
+    "fitR2": 0.988
+  },
+  "camera": {
+    "videoFps": 29,
+    "outputsPerSecond": 17.1
+  },
+  "app": {
+    "fps": 33,
+    "tier": "high",
+    "mode": "high",
+    "handCount": 1
+  },
+  "load": {
+    "gpu3dBefore": 0,
+    "gpu3dAfter": 0.1,
+    "gpu3dDuringMax": 71,
+    "gpu3dDuring": [
+      71,
+      52,
+      54,
+      41,
+      55
+    ],
+    "contended": false
+  },
+  "errors": []
+}

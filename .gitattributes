@@ -1,0 +1,20 @@
+# 统一换行符，避免 Windows / macOS / Linux 协作时整片非语义 diff
+* text=auto eol=lf
+
+# Windows 批处理必须保留 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制：图片、音视频、模型、wasm 不做换行转换，也不要按文本 diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.avif binary
+*.webm binary
+*.mp4 binary
+*.task binary
+*.wasm binary
+*.ico binary

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>photos · 拍立得照片卡片</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 内联图标：省得浏览器去请求不存在的 /favicon.ico，控制台里多一条 404 -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='9' y='7' width='46' height='50' rx='4' fill='%23f8f5ee'/%3E%3Crect x='15' y='13' width='34' height='30' fill='%2312346a'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* 预览页自己的测试条 / 状态行 / 贴图平铺层。三维画布与页面底色来自 src/app.css */
+      #dev-bar {
+        position: fixed;
+        left: 50%;
+        bottom: 40px;
+        z-index: 60;
+        display: flex;
+        gap: 8px;
+        padding: 8px 10px;
+        transform: translateX(-50%);
+        border-radius: 12px;
+        background: rgba(6, 12, 30, 0.66);
+        border: 1px solid rgba(160, 210, 255, 0.18);
+        backdrop-filter: blur(8px);
+      }
+      #dev-bar button {
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(160, 210, 255, 0.28);
+        background: rgba(40, 70, 120, 0.42);
+        color: #e6f1ff;
+        font: 500 12px/1 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #dev-bar button:hover {
+        background: rgba(90, 140, 210, 0.5);
+        border-color: rgba(190, 226, 255, 0.6);
+      }
+      #dev-state {
+        position: fixed;
+        right: 12px;
+        top: 12px;
+        z-index: 60;
+        max-width: 46vw;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: rgba(6, 12, 30, 0.62);
+        border: 1px solid rgba(160, 210, 255, 0.18);
+        color: #dcecff;
+        font: 12px/1.5 ui-monospace, Consolas, monospace;
+        white-space: pre;
+        text-align: left;
+        pointer-events: none;
+        backdrop-filter: blur(8px);
+      }
+      #dev-flat {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        /* 行高由内容决定，画布不被拉伸变形；放不下就滚动 */
+        grid-auto-rows: max-content;
+        align-items: start;
+        gap: 6px;
+        padding: 6px;
+        background: #05070f;
+        overflow: auto;
+      }
+      #dev-flat canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      #dev-flat.single {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+      #dev-flat.single canvas {
+        width: auto;
+        height: calc(100vh - 12px);
+      }
+      #dev-error {
+        position: fixed;
+        left: 12px;
+        top: 12px;
+        z-index: 200;
+        max-width: 80vw;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: rgba(90, 12, 20, 0.9);
+        color: #ffe9ec;
+        font: 13px/1.5 ui-monospace, Consolas, monospace;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module" src="./photos.ts"></script>
+  </body>
+</html>

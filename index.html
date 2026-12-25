@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#02040f" />
+    <meta name="description" content="极光粒子圣诞树：用真实双手手势控制的 3D 粒子交互作品" />
+    <title>极光粒子圣诞树 · 用双手点亮圣诞</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l7 14 12-4-7 16 10 14H10l10-14-7-16 12 4z' fill='%238fd3ff'/%3E%3Crect x='28' y='44' width='8' height='14' rx='2' fill='%23ffd27a'/%3E%3C/svg%3E"
+    />
+    <!--
+      首屏样式直接写在页面里：应用的样式表与脚本是由模块脚本带进来的，在它们加载完成之前（或者根本加载不了的时候，
+      比如直接双击本文件），页面也应该是深色的，并显示下面这块说明，而不是一片空白。
+    -->
+    <style>
+      html {
+        background: #02040f;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 10px;
+        padding: 24px;
+        box-sizing: border-box;
+        background: #02040f;
+        color: #d7e6ff;
+        font:
+          16px/1.8 'Microsoft YaHei UI',
+          'PingFang SC',
+          'Noto Sans SC',
+          system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      #boot h1 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      #boot p {
+        margin: 0;
+        max-width: 34em;
+        color: rgba(215, 230, 255, 0.8);
+      }
+      #boot code {
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: rgba(143, 211, 255, 0.12);
+        color: #bfe6ff;
+        font: 14px/1.6 Consolas, 'Courier New', monospace;
+      }
+      #boot a {
+        color: #8fd3ff;
+      }
+      /* 正常加载只需要一两秒，「打不开怎么办」在 3 秒之后才出现，免得每次打开都看到一段排障说明 */
+      #boot .boot-help {
+        visibility: hidden;
+        animation: boot-show 0s 3s forwards;
+      }
+      @keyframes boot-show {
+        to {
+          visibility: visible;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .boot-help {
+          visibility: visible;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="极光粒子圣诞树三维场景"></canvas>
+    <div id="ui-root"></div>
+    <div id="boot">
+      <h1 role="status">正在加载极光粒子圣诞树…</h1>
+      <div class="boot-help">
+        <p>停在这里超过几秒，通常是因为直接双击打开了 <code>index.html</code>：浏览器不允许网页从本地文件加载这个应用。</p>
+        <p>
+          请在项目文件夹里双击 <code>start.bat</code>，它会启动本地服务并自动打开浏览器；也可以在终端运行
+          <code>npm run dev</code>，再访问 <a href="http://127.0.0.1:5173/">http://127.0.0.1:5173/</a>。
+        </p>
+      </div>
+    </div>
+    <noscript>需要启用 JavaScript 才能体验极光粒子圣诞树。</noscript>
+    <script>
+      // 直接双击打开（file://）时，下面那个模块脚本根本加载不了。用一段不依赖任何文件的内联脚本当场给出说明；
+      // 生产构建的内容安全策略会按这段脚本的内容哈希放行它（见 vite.config.ts）。
+      (function () {
+        window.__bootScript = 'ran';
+        var boot = document.getElementById('boot');
+        if (!boot || location.protocol !== 'file:') return;
+        boot.innerHTML =
+          '<h1 role="alert">不能直接双击 index.html 打开</h1>' +
+          '<p>这个应用需要通过本地服务器打开。浏览器不允许网页从本地文件（file://）加载它，手势识别要用到的摄像头也只在本地服务器下可用。</p>' +
+          '<p>请在项目文件夹里双击 <code>start.bat</code>，它会启动本地服务并自动打开浏览器。</p>' +
+          '<p>也可以在终端运行 <code>npm run dev</code>，再访问 <a href="http://127.0.0.1:5173/">http://127.0.0.1:5173/</a>。</p>';
+      })();
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

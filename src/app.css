@@ -1,0 +1,110 @@
+/* 应用外壳样式：全屏三维画布 + 叠在其上的 UI 层。组件样式见 ui/ui.css */
+
+:root {
+  color-scheme: dark;
+  --font-ui: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC',
+    system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --space-0: #02040f;
+  --ice: #8fd3ff;
+  --teal: #4ff0d0;
+  --violet: #b48cff;
+  --gold: #ffd27a;
+  --text: #eaf2ff;
+  --text-dim: rgba(234, 242, 255, 0.62);
+  --glass: rgba(10, 18, 42, 0.46);
+  --glass-border: rgba(170, 214, 255, 0.16);
+  --radius: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--space-0);
+  color: var(--text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  cursor: grab;
+}
+
+#scene.dragging {
+  cursor: grabbing;
+}
+
+#ui-root {
+  position: fixed;
+  inset: 0;
+  /* UI 层本身不拦截事件，由各组件自行开启，保证三维场景可以被鼠标直接操作 */
+  pointer-events: none;
+  z-index: 10;
+}
+
+#ui-root button,
+#ui-root input,
+#ui-root label,
+#ui-root select,
+#ui-root [data-interactive] {
+  pointer-events: auto;
+}
+
+/*
+ * 上面这条规则的权重高于组件自己的 pointer-events: none，所以隐藏中的浮层必须在这里
+ * 明确整体退出命中测试——否则看不见的按钮和遮罩会铺在画面上，挡住三维场景的鼠标操作。
+ */
+#ui-root .guide:not(.is-visible),
+#ui-root .guide:not(.is-visible) *,
+#ui-root .focus-layer:not(.is-visible),
+#ui-root .focus-layer:not(.is-visible) *,
+#ui-root .skip:not(.is-visible),
+#ui-root .preview__idle.is-hidden,
+#ui-root .preview__idle.is-hidden *,
+#ui-root .is-focused .skip,
+#ui-root .is-focused .hints,
+#ui-root .is-focused .hints * {
+  pointer-events: none;
+}
+
+noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>video sheet</title>
+    <!--
+      把一段录像在指定时间点的画面拼成一张缩略图表格，用来核对录像内容（例如验收录屏里每一幕是否如预期）。
+      用 scripts/probe.mjs 打开本页并调用 window.sheet()：
+
+        node scripts/probe.mjs "file:///<项目绝对路径>/scripts/video-sheet.html?src=file:///<录像绝对路径>" ^
+          --out sheet.png --wait 12000 --eval-at 1000 ^
+          --eval "window.sheet([1, 5, 9, 13], 2, 960, 540)" --width 1920 --height 1100
+
+      参数：window.sheet(时间点数组[秒], 列数, 单格宽, 单格高)。--width / --height 要能容纳整个表格
+      （列数 × 单格宽、行数 × 单格高），否则截图会被裁掉。路径里的空格写成 %20。
+      window.ready 是一个 Promise，resolve 出 { duration, width, height }，可以先查录像时长再挑时间点。
+    -->
+    <style>
+      html, body { margin: 0; background: #000; }
+      canvas { display: block; }
+    </style>
+  </head>
+  <body>
+    <canvas id="sheet"></canvas>
+    <video id="video" muted preload="auto"></video>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const video = document.getElementById('video');
+      video.src = params.get('src');
+      const canvas = document.getElementById('sheet');
+      window.ready = new Promise((resolve, reject) => {
+        video.onloadedmetadata = () => resolve({ duration: video.duration, width: video.videoWidth, height: video.videoHeight });
+        video.onerror = () => reject(new Error('video load failed'));
+      });
+      const seekTo = (t) =>
+        new Promise((resolve) => {
+          video.onseeked = () => resolve();
+          video.currentTime = Math.min(t, Math.max(0, video.duration - 0.05));
+        });
+      window.sheet = async (times, cols, w, h) => {
+        await window.ready;
+        const rows = Math.ceil(times.length / cols);
+        canvas.width = cols * w;
+        canvas.height = rows * h;
+        canvas.style.width = cols * w + 'px';
+        canvas.style.height = rows * h + 'px';
+        const context = canvas.getContext('2d');
+        for (const [index, time] of times.entries()) {
+          await seekTo(time);
+          // contain：等比完整放入
+          const scale = Math.min(w / video.videoWidth, h / video.videoHeight);
+          const dw = video.videoWidth * scale;
+          const dh = video.videoHeight * scale;
+          const x = (index % cols) * w;
+          const y = Math.floor(index / cols) * h;
+          context.fillStyle = '#202020';
+          context.fillRect(x, y, w, h);
+          context.drawImage(video, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+          context.fillStyle = '#ffe680';
+          context.font = 'bold 22px sans-serif';
+          context.fillText(time + 's', x + 10, y + 28);
+        }
+        return { duration: video.duration, size: [video.videoWidth, video.videoHeight] };
+      };
+    </script>
+  </body>
+</html>

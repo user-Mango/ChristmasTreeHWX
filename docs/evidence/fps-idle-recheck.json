@@ -1,0 +1,73 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "seconds": 8,
+  "results": [
+    {
+      "tier": "high",
+      "stats": {
+        "frames": 930,
+        "seconds": 8,
+        "fps": 116.125,
+        "medianMs": 6.199999999998909,
+        "p95Ms": 12.200000000000728,
+        "p99Ms": 12.300000000001091,
+        "maxMs": 18.399999999999636,
+        "framesOver45Ms": 0,
+        "appFps": 110,
+        "tier": "high",
+        "mode": "high",
+        "dpr": 1,
+        "viewport": [
+          1920,
+          1080
+        ]
+      },
+      "log": 306
+    },
+    {
+      "tier": "medium",
+      "stats": {
+        "frames": 1003,
+        "seconds": 8.0001,
+        "fps": 125.24843439457007,
+        "medianMs": 6.100000000000364,
+        "p95Ms": 12.200000000000728,
+        "p99Ms": 12.299999999999272,
+        "maxMs": 18.30000000000109,
+        "framesOver45Ms": 0,
+        "appFps": 125,
+        "tier": "medium",
+        "mode": "medium",
+        "dpr": 1,
+        "viewport": [
+          1920,
+          1080
+        ]
+      },
+      "log": 326
+    },
+    {
+      "tier": "low",
+      "stats": {
+        "frames": 1044,
+        "seconds": 7.993800000000001,
+        "fps": 130.47611899221894,
+        "medianMs": 6.100000000000364,
+        "p95Ms": 12.200000000000728,
+        "p99Ms": 12.300000000000182,
+        "maxMs": 18.400000000001455,
+        "framesOver45Ms": 0,
+        "appFps": 135,
+        "tier": "low",
+        "mode": "low",
+        "dpr": 1,
+        "viewport": [
+          1920,
+          1080
+        ]
+      },
+      "log": 332
+    }
+  ]
+}

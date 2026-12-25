@@ -1,0 +1,75 @@
+{
+  "base": "http://127.0.0.1:4173",
+  "tier": "high",
+  "cameraFps": 30,
+  "hand": "fist",
+  "seconds": 14,
+  "render": {
+    "fps": 94.2,
+    "medianMs": 6.1,
+    "p95Ms": 36.2,
+    "p99Ms": 48.5,
+    "maxMs": 187.9,
+    "over1_5xMedianPct": 28.1,
+    "over2xMedianPct": 19.6,
+    "over25MsPct": 6.8,
+    "sceneFps": 28.9,
+    "vsyncMs": 7.3
+  },
+  "inference": {
+    "perSecond": 23.3,
+    "medianMs": 18.6,
+    "p95Ms": 45.1,
+    "maxMs": 188.9,
+    "delegate": "GPU",
+    "stride": 1,
+    "threaded": false,
+    "warmupMs": 2495,
+    "breakdown": {}
+  },
+  "control": {
+    "navActivePct": 100,
+    "motionCoveragePct": 100,
+    "updateHz": 28.8,
+    "replayDelayMs": null,
+    "cadence": null,
+    "stepDeg": {
+      "mean": 1.3428,
+      "p95": 2.9613,
+      "max": 5.2595,
+      "cv": 0.73
+    },
+    "lagMs": 146,
+    "fitAmplitudeDeg": 23.56,
+    "fitR2": 0.996
+  },
+  "camera": {
+    "videoFps": 25.6,
+    "outputsPerSecond": 23.3
+  },
+  "app": {
+    "fps": 30,
+    "tier": "high",
+    "mode": "high",
+    "handCount": 1
+  },
+  "load": {
+    "gpu3dBefore": 8.7,
+    "gpu3dAfter": 8.2,
+    "gpu3dDuringMax": 67,
+    "gpu3dDuring": [
+      59,
+      56,
+      58,
+      52,
+      66,
+      67,
+      63,
+      59,
+      51,
+      55
+    ],
+    "contended": false
+  },
+  "errors": []
+}
